@@ -262,7 +262,7 @@ These projects are archived or no longer actively maintained, but they are still
 
 ## Research papers
 
-Peer-reviewed publications, newest first. Preprints are linked where available.
+Peer-reviewed publications, newest first. Open-access preprints are linked where available; non-peer-reviewed work is listed separately under [Preprints](#preprints).
 
 ### 2026
 
@@ -276,11 +276,16 @@ Peer-reviewed publications, newest first. Preprints are linked where available.
 - [Microfrontends versus Monolithic Frontends: An Experimental Study on Performance in Web Applications](https://doi.org/10.1109/jiot.2026.3731417) — Dos Santos et al., *IEEE Internet of Things Journal*
 - [Scaling Secure Fintech Applications With Micro Frontends: A Case Study in Regulated Environments](https://doi.org/10.1109/access.2025.3638252) — Fedytskyi, *IEEE Access*
 - [Framework-aware query orchestration for Angular micro-frontends: a type-safe approach to GraphQL deduplication and performance optimization](https://doi.org/10.7717/peerj-cs.3650) — Balasubramanian, *PeerJ Computer Science*
+- [Microfrontend: A Survey on Industry Practices](https://doi.org/10.5220/0013968200004018) — dos Santos et al., *ICEIS 2026*
+- [Micro-Frontend Architecture: A Qualitative Study of Practical Implementations](https://doi.org/10.1007/978-3-032-24513-7_14) — Puka et al., *CCIS (Springer)*
+- [A Reference Model to Support the Development of Micro Frontend Applications Based on Server-Driven User Interface](https://doi.org/10.1007/978-3-032-32023-0_47) — de Moraes, de Almeida and Affonso, *WorldCIST 2026 (LNNS)*
+- [Balancing Consistency and Independency in Micro-Frontend State Management Architecture](https://doi.org/10.1109/miucc70118.2026.11794647) — Mira et al., *MIUCC 2026*
 
 ### 2025
 
 - [A Catalog of Micro Frontends Anti-Patterns](https://doi.org/10.1109/icse55347.2025.00079) — da Silva, Rodrigues and Conte, *ICSE 2025* ([preprint](https://arxiv.org/html/2411.19472v1))
 - [Toward Bundler-Independent Module Federations: Enabling Typed Micro-Frontend Architectures](https://doi.org/10.1109/icsa-c65153.2025.00013) — Lando and Hasselbring, *ICSA 2025 Companion* ([preprint](https://arxiv.org/html/2501.18225v1))
+- [Exploring Micro Frontends: A Case Study Application in E-Commerce](https://doi.org/10.1007/978-3-032-04403-7_17) — Kojo et al., *ECSA 2025 Tracks and Workshops (LNCS)* ([preprint](https://arxiv.org/abs/2506.21297))
 - [Micro-Frontend Architecture in Software Development: A Systematic Mapping Study](https://doi.org/10.5220/0013195800003929) — Cunha de Amorim and Canedo, *ICEIS 2025*
 - [Evaluating Strategies for Teaching Micro Frontends: Do Anti-patterns Help?](https://doi.org/10.5753/sbes.2025.11029) — Silva, Rodrigues and Conte, *SBES 2025*
 - [Micro Frontend Architecture for Robotic Systems: a Systematic Approach With Design Rationale](https://doi.org/10.1109/rose66716.2025.00005) — Silva et al., *RoSE 2025*
@@ -292,22 +297,25 @@ Peer-reviewed publications, newest first. Preprints are linked where available.
 ### 2024
 
 - [Micro Frontend-Based Development: Concepts, Motivations, Implementation Principles, and an Experience Report](https://doi.org/10.5220/0012627300003690) — Moraes et al., *ICEIS 2024*
-- [Investigating Benefits and Limitations of Migrating to a Micro-Frontends Architecture](https://doi.org/10.5753/sbes.2024.3303) — Antunes et al., *SBES 2024*
+- [Investigating Benefits and Limitations of Migrating to a Micro-Frontends Architecture](https://doi.org/10.5753/sbes.2024.3303) — Antunes et al., *SBES 2024* ([preprint](https://arxiv.org/abs/2407.15829))
+- [Microfront-End: Systematic Mapping](https://doi.org/10.5220/0013015400003825) — dos Santos et al., *WEBIST 2024*
 - [A New Integration Approach to support the Development of Build-time Micro Frontend Architecture Applications](https://doi.org/10.5753/sbes.2024.3585) — Moraes and Affonso, *SBES 2024*
 - [Assessing the feasibility of Micro frontend architecture in native mobile app development](https://doi.org/10.1145/3691620.3695313) — Capdepon et al., *ASE 2024*
 - [Facilitating End-User Development of Websites with Micro-Frontends](https://doi.org/10.1007/978-3-031-78093-6_18) — Haas et al., *ICWE 2024 (LNCS)*
 - [Micro Frontend Application Shell and Module Federation Architecture Implementation and Comparison](https://doi.org/10.1109/icodse63307.2024.10829917) — Bahiense-Junior et al., *ICoDSE 2024*
 - [Dynamic Micro-Frontends](https://doi.org/10.1109/icetran62308.2024.10645144) — Kičić et al., *IcETRAN 2024*
+- [Challenges, Communication and Future of Micro Frontends Development and Implementation](https://doi.org/10.1109/dessert65323.2024.11122150) — Stepanov and Klym, *DESSERT 2024*
 - [Implementing Digital Twins via micro-frontends, micro-services, and web 3D](https://doi.org/10.1016/j.cag.2024.103946) — Simões et al., *Computers & Graphics*
 - [Micro Frontend Based Performance Improvement and Prediction for Microservices Using Machine Learning](https://link.springer.com/article/10.1007/s10723-024-09760-8) — Kaushik et al., *Journal of Grid Computing*
 - [The advantages of Micro-Frontend architecture for developing web application](https://ieeexplore.ieee.org/abstract/document/10577836) — Gashi et al., *MECO 2024*
-- [Exploring the technologies and architectures used to develop micro-frontend applications: A systematic mapping and emerging perspectives](http://dx.doi.org/10.13140/RG.2.2.21968.52481) — Adriano and Farias (preprint)
 - [State Management Techniques and Options for Microfrontend Web Development](https://www.internationaljournalssrg.org/IJCSE/2024/Volume11-Issue7/IJCSE-V11I7P102.pdf) — Gaur, *SSRG IJCSE*
+- [Applications of Micro-Frontend Application Development in a Customer Support CRM](https://doi.org/10.14445/22312803/ijctt-v72i6p103) — Gaur, *IJCTT*
 
 ### 2023
 
 - [TwinArk: A Unified Framework for Digital Twins based on Micro-frontends, Micro-Services, and Web 3D](https://doi.org/10.1145/3611314.3615915) — Simões et al., *Web3D 2023*
 - [Experiences on a Frameworkless Micro-Frontend Architecture in a Small Organization](https://ieeexplore.ieee.org/abstract/document/10092645) — Männistö et al., *ICSA 2023 Companion*
+- [An Approach to Follow Microservices Principles in Frontend](https://doi.org/10.1109/AICT59525.2023.10313208) — Perlin et al., *AICT 2023*
 - [Evaluating Micro Frontend Approaches for Code Reusability](https://link.springer.com/chapter/10.1007/978-3-031-22792-9_8) — Stefanovska and Trajkovik, *ICT Innovations 2022 (CCIS)*
 - [The Future of Web Development: An In-depth Analysis of Micro-Frontend Approaches](https://www.researchgate.net/publication/376477757_The_Future_of_Web_Development_An_In-depth_Analysis_of_Micro-Frontend_Approaches) — Savani
 - [State Management in Micro Frontends: Challenges and Strategies](https://www.researchgate.net/publication/375888229_State_Management_in_Micro_Frontends_Challenges_and_Strategies) — Savani
@@ -320,16 +328,30 @@ Peer-reviewed publications, newest first. Preprints are linked where available.
 - [Enterprise-Level Migration to Micro Frontends in a Multi-Vendor Environment](https://doi.org/10.12700/aph.18.8.2021.8.1) — Pölöskei and Bub, *Acta Polytechnica Hungarica* (2021)
 - [MicroFrontends as Opportunity for Process Orchestration Layer Architecture in Modular Process Plants](https://doi.org/10.1109/etfa45728.2021.9613474) — Lorenz et al., *ETFA 2021*
 - [A Brief Review of Micro-frontends](https://uijrt.com/articles/v2/i8/UIJRTV2I80017.pdf) — Prajwal et al. (2021)
-- [Micro-frontends: application of microservices to web front-ends](http://isyou.info/jisis/vol10/no2/jisis-2020-vol10-no2-04.pdf) — Pavlenko et al., *JISIS* (2020)
+- [Micro-frontends: application of microservices to web front-ends](https://doi.org/10.22667/JISIS.2020.05.31.049) — Pavlenko et al., *JISIS* (2020)
 - [A Novel Application of Educational Management Information System based on Micro Frontends](https://www.sciencedirect.com/science/article/pii/S1877050920320688) — Wang et al., *Procedia Computer Science* (2020)
 - [Towards a Modular Architecture for Industrial HMIs](https://ieeexplore.ieee.org/document/9212011) — Shakil and Zoitl, *ETFA 2020*
 - [Research and Application of Micro Frontends](https://iopscience.iop.org/article/10.1088/1757-899X/490/6/062082/pdf) — Yang et al., *IOP Conf. Series: Materials Science and Engineering* (2019)
 - [Patent: Customer service representative dashboard application (micro-frontend CRM)](https://patents.google.com/patent/US20200226615A1/en) — Gaur et al.
 
+### Preprints
+
+Not (yet) peer-reviewed.
+
+- [Where should micro frontends be composed? An empirical comparison of Module Federation, Single-SPA and React Server Components](https://doi.org/10.5281/zenodo.23541919) — Kumar, Zenodo (2026)
+- [Migrating Web Applications to Micro-Frontends: An Exploratory Survey of Strategies, Practices, and Impacts](https://doi.org/10.5281/zenodo.21614164) — Lemos, Cavalcante and Batista, Zenodo (2026)
+- [Micro-Frontend Architectures for Modern User Interfaces in Enterprise Systems: A Systematic Mapping Study](https://ssrn.com/abstract=5312102) — Marco and Farias, SSRN (2025)
+- [Exploring the technologies and architectures used to develop micro-frontend applications: A systematic mapping and emerging perspectives](http://dx.doi.org/10.13140/RG.2.2.21968.52481) — Marco and Farias (2024)
+
 <div align="right"><b><a href="#contents">↥ Back to top</a></b></div>
 
 ## Theses
 
+- [Benefits and Challenges of Microfrontends in Large-Scale Frontend Systems: A Systematic Literature Review](https://www.utupub.fi/bitstreams/0b2fa99f-7fac-4b0e-8738-09310fdcdfb8/download) — H. Yohannes, University of Turku (2026)
+- [Micro-frontend interoperability: a design for test automation in continuous integration](http://hdl.handle.net/10138/634312) — L. Halttunen, University of Helsinki (2026)
+- [A Catalog of Micro Frontends Anti-patterns](https://tede.ufam.edu.br/handle/tede/11002) — N. P. S. da Silva, Federal University of Amazonas (2025)
+- [Microfrontends in Practice: Adoption Challenges and Architectural Trade-Offs](https://odr.chalmers.se/items/40928b77-5878-48f6-afe9-861fe30d6ac6) — P. S. Sokhan and A. Wickström Johansson, Chalmers / University of Gothenburg (2025)
+- [Comparative Evaluation of Micro Frontend Architectures for Cross-Framework Applications](http://hdl.handle.net/10138/598196) — Fan, University of Helsinki (2025)
 - [Suitability of Micro-Frontends for an AI as a Service Platform](https://reposit.haw-hamburg.de/handle/20.500.12738/14575) — T. Kübra, HAW Hamburg (2024)
 - [Micro-Frontends Integration Strategies: Breaking Boundaries](https://www.theseus.fi/handle/10024/855672) — O. Al-Mashhadani (2024)
 - [Scaling a Software Platform Using Micro Frontend](https://www.theseus.fi/bitstream/handle/10024/799668/Thesis_final.pdf) — K. Zateishchikov (2023)
@@ -337,7 +359,7 @@ Peer-reviewed publications, newest first. Preprints are linked where available.
 - [Moderation panel for the virtual event platform as a micro frontend module](https://www.theseus.fi/handle/10024/754390) — S. Azizyan (2022)
 - [The Migration of a Large-Scale Web Application from Monolith to Micro-frontends](https://aaltodoc.aalto.fi/handle/123456789/116357) — Z. Xiao, Aalto University (2022)
 - 🇩🇪 [Extrahieren von Micro-Frontends aus einer monolithischen Frontend-Anwendung](https://www.szi.uni-bremen.de/wp-content/uploads/2022/04/thesis-lando-2022.pdf) — B. Lando, University of Bremen (2022)
-- [Design Systems for Micro Frontends: An Investigation into the Development of Framework-Agnostic Design Systems using Svelte and Tailwind CSS](https://epb.bibl.th-koeln.de/frontdoor/deliver/index/docId/1666/file/SCIBachelor_Design_Systems_and_Micro_Frontends.pdf) — M. C. Klimm, TH Köln (2021)
+- [Design Systems for Micro Frontends: An Investigation into the Development of Framework-Agnostic Design Systems using Svelte and Tailwind CSS](https://epb.bibl.th-koeln.de/frontdoor/index/index/docId/1666) — M. C. Klimm, TH Köln (2021)
 - [Micro frontend architecture for cross framework reusability in practice](https://libstore.ugent.be/fulltxt/RUG01/002/946/106/RUG01-002946106_2021_0001_AC.pdf) — Ghent University (2021)
 - [An Exploratory Study of Micro Frontends](https://www.diva-portal.org/smash/get/diva2:1570726/FULLTEXT01.pdf) — A. Montelius, Linköping University (2021)
 - [From Backend to Frontend: Case study on adopting Micro Frontends from a Single Page ERP Application monolith](https://doi.org/10.34726/hss.2021.85306) — M. Kroiß, TU Wien (2021)

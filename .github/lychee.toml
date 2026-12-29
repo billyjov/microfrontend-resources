@@ -29,4 +29,9 @@ exclude = [
   # Springer returns 503 to non-browser clients (also when reached through doi.org/10.1007/...).
   '^https?://link\.springer\.com/',
   '^https?://doi\.org/10\.1007/',
+  # University repositories behind a proof-of-work bot wall ("Making sure you're not a bot!").
+  # They work in a browser but time out or return the challenge page to link checkers.
+  '^https?://epb\.bibl\.th-koeln\.de/',
+  '^https?://aaltodoc\.aalto\.fi/',
+  '^https?://(hdl\.handle\.net/10138/|helda\.helsinki\.fi/)',
 ]
