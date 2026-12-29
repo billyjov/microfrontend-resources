@@ -31,6 +31,8 @@
 
 - [Netflix Micro-Frontends Architecture Lessons – Implementation Guide](https://hashbyt.com/blog/netflix-micro-frontends-architecture-transformation-2026) by Parth G
 
+- [Micro-Frontends with Next.js: a chapter-by-chapter guide, from when they're worth it to runtime loading, routing, failure isolation and testing](https://kadhar.dev/blog/when-micro-frontends-are-worth-it) by Kadharmoideen Fadurudeen
+
 **2025**
 
 - [Beyond the Monolith: Our Angular App’s Journey to Microfrontends](https://medium.com/@bhuvaneshwari-balasubramanian/beyond-the-monolith-our-angular-apps-journey-to-microfrontends-2afe15996aae) by Balasubramanian
@@ -328,6 +330,7 @@
 - [Mooa: A independent-deployment micro-frontend Framework for Angular from single-spa.](https://github.com/phodal/mooa)
 - [Scalecube-js: Toolkit for working in microservices/micro-frontends architecture](https://github.com/scalecube/scalecube-js)
 - [RollCake SPA: RollCakeSpa.js is a progressive, incrementally-adoptable JavaScript framework for building micro-frontends UI on the web.](https://github.com/rollcakejs/rollcake-spa)
+- [Buffet: open-source Next.js micro-frontend setup where a host loads independently deployed React remotes at runtime, with shared state, single sign-on, routing and failure isolation](https://github.com/kadharmfn/buffet)
 
 <div align="right">
   <b><a href="#contents">↥ Back To Top</a></b>
