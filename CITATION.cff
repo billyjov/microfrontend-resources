@@ -1,8 +1,17 @@
-cff-version: 0.0.11
+cff-version: 1.2.0
 message: "If you use this resource overview, please cite it as below."
+type: dataset
+title: "Micro-Frontend Resources"
+abstract: "A curated list of resources about micro-frontends: documentation, articles, talks, books, frameworks and peer-reviewed research."
 authors:
   - family-names: Lando
     given-names: Billy
-title: "Micro-Frontends resources"
-version: 0.0.11
-date-released: 2025-06-11
+repository-code: "https://github.com/billyjov/microfrontend-resources"
+url: "https://github.com/billyjov/microfrontend-resources"
+keywords:
+  - micro-frontends
+  - module federation
+  - software architecture
+  - web development
+version: 0.1.0
+date-released: 2026-12-29

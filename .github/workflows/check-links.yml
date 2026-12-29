@@ -1,98 +1,96 @@
-name: Check README Links
+name: Check links
 
 on:
   push:
-    branches: [ main, master ]
-    paths: [ 'README.md', 'readme.md', 'Readme.md' ]
+    branches: [main, master]
+    paths:
+      - README.md
+      - .github/lychee.toml
+      - .github/workflows/check-links.yml
   pull_request:
-    branches: [ main, master ]
-    paths: [ 'README.md', 'readme.md', 'Readme.md' ]
+    paths:
+      - README.md
+      - .github/lychee.toml
+      - .github/workflows/check-links.yml
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '0 6 * * 1' # every Monday at 06:00 UTC
   workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: check-links-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ISSUE_LABEL: dead-links
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
 jobs:
   check-links:
     runs-on: ubuntu-latest
-    
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-    
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '20'
-        cache: 'npm'
-    
-    - name: Install lychee
-      run: |
-        curl -L https://github.com/lycheeverse/lychee/releases/latest/download/lychee-x86_64-unknown-linux-gnu.tar.gz | tar xz
-        sudo mv lychee /usr/local/bin/
-    
-    - name: Setup configuration
-      run: |
-        chmod +x .github/scripts/setup-config.sh
-        ./.github/scripts/setup-config.sh
-    
-    - name: Check README links
-      id: link-check
-      run: |
-        chmod +x .github/scripts/check-links.sh
-        ./.github/scripts/check-links.sh
-    
-    - name: Handle dead links
-      if: steps.link-check.outputs.dead_links_found == 'true'
-      uses: actions/github-script@v7
-      with:
-        github-token: ${{ secrets.GITHUB_TOKEN }}
-        script: |
-          const fs = require('fs');
-          const { execSync } = require('child_process');
-          
-          // Make script executable and run it
-          execSync('chmod +x .github/scripts/handle-issues.js');
-          execSync('node .github/scripts/handle-issues.js', {
-            env: {
-              ...process.env,
-              GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}',
-              GITHUB_REPOSITORY: context.repo.owner + '/' + context.repo.repo,
-              GITHUB_WORKFLOW: context.workflow,
-              TOTAL_FILES: '${{ steps.link-check.outputs.total_files }}',
-              FILES_WITH_ISSUES: '${{ steps.link-check.outputs.files_with_issues }}',
-              BROKEN_LINKS: '${{ steps.link-check.outputs.broken_links }}'
-            }
-          });
-    
-    - name: Close fixed issues
-      if: steps.link-check.outputs.dead_links_found == 'false'
-      uses: actions/github-script@v7
-      with:
-        github-token: ${{ secrets.GITHUB_TOKEN }}
-        script: |
-          const { execSync } = require('child_process');
-          
-          execSync('chmod +x .github/scripts/close-issues.js');
-          execSync('node .github/scripts/close-issues.js', {
-            env: {
-              ...process.env,
-              GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}',
-              GITHUB_REPOSITORY: context.repo.owner + '/' + context.repo.repo,
-              TOTAL_FILES: '${{ steps.link-check.outputs.total_files }}'
-            }
-          });
-    
-    - name: Upload results
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: link-check-results-${{ github.run_number }}
-        path: link-check-results/
-        retention-days: 30
-        
-    - name: Set job summary
-      if: always()
-      run: |
-        if [ -f "link-check-results/results.md" ]; then
-          cat link-check-results/results.md >> $GITHUB_STEP_SUMMARY
-        fi
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Restore lychee cache
+        uses: actions/cache@v4
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.sha }}
+          restore-keys: lychee-
+
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config .github/lychee.toml README.md
+          format: markdown
+          output: lychee/report.md
+          jobSummary: true
+          fail: false
+
+      # lychee exit codes: 0 = all links OK, 2 = broken links found, anything else = tool/config error.
+      - name: Open or update issue for broken links
+        if: github.event_name != 'pull_request' && steps.lychee.outputs.exit_code == 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create "$ISSUE_LABEL" --color d73a4a --description "Reported by the link checker" --force
+          {
+            echo "The scheduled link check found broken links in \`README.md\`."
+            echo
+            echo "Run: $RUN_URL"
+            echo
+            cat lychee/report.md
+            echo
+            echo "_This issue is updated by the link checker and closed automatically once all links pass._"
+          } > issue-body.md
+          number=$(gh issue list --label "$ISSUE_LABEL" --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file issue-body.md
+            gh issue comment "$number" --body "Link check still failing: $RUN_URL"
+          else
+            gh issue create --title "Broken links in README" --label "$ISSUE_LABEL" --body-file issue-body.md
+          fi
+
+      - name: Close resolved issues
+        if: github.event_name != 'pull_request' && steps.lychee.outputs.exit_code == 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for number in $(gh issue list --label "$ISSUE_LABEL" --state open --json number --jq '.[].number'); do
+            gh issue close "$number" --comment "All links pass again: $RUN_URL"
+          done
+
+      - name: Fail on broken links
+        # Pull requests and pushes fail so broken links are caught before merge.
+        # Scheduled runs only report through the issue above, unless lychee itself errored.
+        if: >-
+          steps.lychee.outputs.exit_code != 0 &&
+          (github.event_name != 'schedule' || steps.lychee.outputs.exit_code != 2)
+        run: |
+          echo "::error::Link check failed (lychee exit code ${{ steps.lychee.outputs.exit_code }}). See the job summary for details."
+          exit 1

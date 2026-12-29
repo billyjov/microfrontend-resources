@@ -1,55 +1,32 @@
 # Lychee link checker configuration
-# Place this file at: .github/lychee.toml
+# Reference: https://lychee.cli.rs/guides/config/
 
-# Maximum number of concurrent network requests
 max_concurrency = 8
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+max_redirects = 10
+no_progress = true
 
-# Accept insecure certificates / disable certificate checking
-insecure = false
+# Cache results between runs (restored by actions/cache in the workflow).
+cache = true
+max_cache_age = "1d"
 
-# User agent to send with each request
-user_agent = "Mozilla/5.0 (compatible; Lychee)"
+# A browser-like user agent avoids many bot blocks.
+user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
-# Website timeout from connect to response finished
-timeout = 20
+scheme = ["https", "http"]
 
-# Minimum wait time in seconds between retries of failed requests
-retry_wait_time = 2
+# Medium, DZone, Stack Overflow, npm, ResearchGate, publishers (ACM, Elsevier, T&F, Packt, O'Reilly) and
+# LinkedIn answer automated clients with 403 / 429 / 999 although the pages work in a browser.
+accept = ["200..=299", "403", "429", "999"]
 
-# Number of retries for failed requests
-max_redirects = 5
+exclude_all_private = true
 
-# Check links in accepted schemes
-scheme = [ "https", "http" ]
-
-# HTTP status codes that are considered successful
-accept = [ 200, 206, 301, 302, 307, 308, 403, 999 ]
-
-# Exclude URLs and mail addresses from checking
 exclude = [
-    "^mailto:",
-    "^http://localhost",
-    "^https://localhost", 
-    "^http://127.0.0.1",
-    "^https://127.0.0.1",
-    "^file://",
-    "linkedin.com/in/",
-    "facebook.com",
-    "twitter.com", 
-    "instagram.com"
+  # X/Twitter requires a login for every page.
+  '^https?://(www\.)?(x|twitter)\.com/',
+  # Springer returns 503 to non-browser clients (also when reached through doi.org/10.1007/...).
+  '^https?://link\.springer\.com/',
+  '^https?://doi\.org/10\.1007/',
 ]
-
-# Include additional file extensions
-include_file = [ "md", "html", "htm" ]
-
-# Exclude checking of private IP addresses
-exclude_private = true
-
-# Exclude all loopback addresses  
-exclude_loopback = true
-
-# Exclude all link-local addresses
-exclude_link_local = true
-
-# Exclude checking of mail addresses
-exclude_mail = false
